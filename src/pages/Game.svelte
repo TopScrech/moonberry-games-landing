@@ -52,15 +52,23 @@
 </section>
 
 <section id="premise" class="premise container">
+  <p class="intro">
+    Ravenshall puts the player in a mystical world, where a village is plagued by many fantastical creatures. It is your job to
+    gather information from the townsfolk, use the many different tools to investigate the world in search for the source of the
+    problem and use your combat ready arsenal to exterminate the problem once and for all.
+  </p>
+</section>
+
+<section id="trailer" class="trailer container" aria-label="Trailer">
+  <TrailerPlayer />
+</section>
+
+<section class="story container">
   <p class="lede">
     You are a hardened veteran, returning home only to find his love lost. He now helps his town, searching for and exterminating
     creatures in the forest, secretly hoping he finds <em>his revenge hiding in the trees</em>.
   </p>
   <p class="lede-sub">Use many different tools to investigate every clue and exterminate the threat.</p>
-</section>
-
-<section id="trailer" class="trailer container" aria-label="Trailer">
-  <TrailerPlayer />
 </section>
 
 <section class="features container" aria-labelledby="features-title">
@@ -139,6 +147,15 @@
     padding-inline: 36px;
   }
   .premise { padding-block: clamp(72px, 11vw, 160px) clamp(48px, 7vw, 96px); }
+  .intro {
+    max-width: 48ch;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .story { padding-block: clamp(72px, 11vw, 160px) 0; }
   .lede {
     max-width: 30ch;
     margin: 0;
