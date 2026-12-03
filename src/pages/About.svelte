@@ -35,7 +35,7 @@
     </p>
   </div>
   <figure class="owner-portrait">
-    <Asset src="/images/team/product-owner.png" alt="Discord avatar of {PRODUCT_OWNER.name}, {PRODUCT_OWNER.role}" ratio="1 / 1" />
+    <Asset src="/images/team/product-owner.webp" alt="Discord avatar of {PRODUCT_OWNER.name}, {PRODUCT_OWNER.role}" ratio="1 / 1" />
     <figcaption><span class="name">{PRODUCT_OWNER.name}</span> {PRODUCT_OWNER.role}</figcaption>
   </figure>
 </section>
@@ -44,7 +44,7 @@
   <h2 id="team-title">Our teams</h2>
   <div class="teams">
     {#each teams as team (team.slug)}
-      {@const src = team.lead.portrait ?? `/images/team/${team.slug}/lead.png`}
+      {@const src = team.lead.portrait ?? `/images/team/${team.slug}/lead.webp`}
       {@const alt = `${team.lead.portrait ? 'Portrait' : 'Discord avatar'} of ${team.lead.name}, ${team.lead.role}`}
       <section class="department" aria-labelledby="team-{team.slug}">
         <div class="department-text">

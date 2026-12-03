@@ -152,20 +152,20 @@ export const posts: Post[] = [
       'Long story short: we are building a fantasy-puzzle game with investigative and action elements, which we plan to bring to platforms like Steam in the near future!',
       'Step into the boots of a grumpy veteran. A mischievous gnome just burned down your cabin and, as if that wasn’t enough, snatched your belongings before disappearing into the forest. You’re back at square one. Luckily, the local villagers are friendly enough to help you out with tips and tools, although they do expect a favor or two in return to deal with their own monstrous problems in and around the village.',
       {
-        images: [{ src: '/images/blog/devblog-1/veteran-concept.png', alt: 'Sketch of the veteran: a broad-shouldered man with brown hair and stubble, hands on hips', ratio: '651 / 955' }],
+        images: [{ src: '/images/blog/devblog-1/veteran-concept.webp', alt: 'Sketch of the veteran: a broad-shouldered man with brown hair and stubble, hands on hips', ratio: '651 / 955' }],
         caption: 'Our grumpy veteran',
       },
       'As our Game Design Lead Ronnie describes it, the game flow consists of two parts. First, you grab a quest in the village and use your tools like a detective to uncover clues and track down the creature. Once you know what’s lurking out there, you suddenly have to use those exact same tools in a completely different way. Use them as combat mechanics to outsmart the beasts.',
       '## Where we stand right now',
       'To make our prototype run so quickly, everyone in the studio dove straight into building the essentials. Our world is already taking shape and the early outlines of the village are in place. Magical huts are being built and the first few inhabitants are already moving into their new homes.',
       {
-        images: [{ src: '/images/blog/devblog-1/village-layout.png', alt: 'Hand-drawn village map with a river, houses, a church, fields, a village centre, a private training area and the main character’s house', ratio: '640 / 574' }],
+        images: [{ src: '/images/blog/devblog-1/village-layout.webp', alt: 'Hand-drawn village map with a river, houses, a church, fields, a village centre, a private training area and the main character’s house', ratio: '640 / 574' }],
         caption: 'Our village is taking shape',
       },
       'But they are not the only ones new to the forest: our veteran hero is learning to walk in these woods again and is busy testing prototype tools that serve multiple purposes. Whether it’s helping the residents solve the mysteries of the forest or defending himself against what lurks within, our hero is getting ready to do it all.',
       {
         images: [
-          { src: '/images/blog/devblog-1/lantern.png', alt: 'Two black lanterns with purple glass roofs, one dark and one glowing warm yellow', ratio: '954 / 717' },
+          { src: '/images/blog/devblog-1/lantern.webp', alt: 'Two black lanterns with purple glass roofs, one dark and one glowing warm yellow', ratio: '954 / 717' },
           { src: '/images/blog/devblog-1/creature-concept.webp', alt: 'Animated greyscale painting of a tentacled object with a single eye', ratio: '961 / 1021' },
         ],
         caption: 'Tools of various purpose',
@@ -173,7 +173,7 @@ export const posts: Post[] = [
       'And with good reason, as the first creatures are already roaming deep among the trees.',
       {
         images: [
-          { src: '/images/blog/devblog-1/spider-sketches.png', alt: 'Sketches of spider creatures with button-covered bodies, notes reading “fatter”, “skinny” and “fluffy”, and a curly web', ratio: '816 / 567' },
+          { src: '/images/blog/devblog-1/spider-sketches.webp', alt: 'Sketches of spider creatures with button-covered bodies, notes reading “fatter”, “skinny” and “fluffy”, and a curly web', ratio: '816 / 567' },
           { src: '/images/blog/devblog-1/villager-concept.jpg', alt: 'Painted villager: a grey-haired old woman with round glasses, a green cloak over a purple robe, and a large wooden spoon as a staff', ratio: '3 / 4' },
         ],
         caption: 'Some friendly, some unfriendly creatures',

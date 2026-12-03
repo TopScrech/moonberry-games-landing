@@ -145,7 +145,7 @@ def load_villager():
 
 
 def load_lantern():
-    im = Image.open(ART / 'lantern.png').convert('RGB')
+    im = Image.open(ART / 'lantern.webp').convert('RGB')
     im = im.crop((im.width // 2, 0, im.width, im.height))
     bbox = im.point(lambda v: 255 if v > 18 else 0).getbbox()
     im = im.crop(bbox)
@@ -275,9 +275,9 @@ class Teaser:
         self.creature = load_creature()
         self.vill_col, self.vill_a = load_villager()
         self.lantern = load_lantern()
-        self.spider = ink_on_black(ART / 'spider-sketches.png', BONE, (20, 250, 300, 540))
-        self.web = ink_on_black(ART / 'spider-sketches.png', BONE * 0.9, (480, 0, 816, 300))
-        self.veteran = ink_on_black(ART / 'veteran-concept.png', np.array([1.0, 0.42, 0.3], np.float32), (110, 0, 560, 430), outline=True)
+        self.spider = ink_on_black(ART / 'spider-sketches.webp', BONE, (20, 250, 300, 540))
+        self.web = ink_on_black(ART / 'spider-sketches.webp', BONE * 0.9, (480, 0, 816, 300))
+        self.veteran = ink_on_black(ART / 'veteran-concept.webp', np.array([1.0, 0.42, 0.3], np.float32), (110, 0, 560, 430), outline=True)
         self.grain = [rng.standard_normal((H, W)).astype(np.float32) for _ in range(6)]
         r = np.sqrt(((XX - W / 2) / (W * 0.62)) ** 2 + ((YY - H / 2) / (H * 0.72)) ** 2)
         self.vignette = (1 - 0.75 * smooth(r - 0.35))[..., None]

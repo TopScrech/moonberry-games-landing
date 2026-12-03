@@ -5,7 +5,7 @@
 
 <section class="merch container" aria-labelledby="merch-title">
   <div class="merch-art">
-    <Asset cutout src="/images/merch.png" alt="Graphic shirts, a black cap, an embroidered patch and a diner mug" ratio="1" />
+    <Asset cutout src="/images/merch.webp" alt="Graphic shirts, a black cap, an embroidered patch and a diner mug" ratio="1" />
   </div>
   <div class="merch-copy">
     <h2 id="merch-title" class="section-title">Official {STUDIO_NAME} merch</h2>

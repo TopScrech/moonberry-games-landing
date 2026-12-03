@@ -46,7 +46,7 @@ export const teams = [
   },
   {
     slug: 'art', name: 'Art',
-    lead: { name: 'Lizet', role: 'Lead Artist', portrait: lizetPortrait, animation: '/images/team/art/lizet-cat.gif' },
+    lead: { name: 'Lizet', role: 'Lead Artist', portrait: lizetPortrait, animation: '/images/team/art/lizet-cat.webp' },
     paragraphs: [
       'We want our games to be a feast for the eyes; thus, we have our own Art department! They create the world our players can lose themselves in. They design beautiful lighting, characters and effects that will swoon anyone who lays their eyes upon them.',
     ],
