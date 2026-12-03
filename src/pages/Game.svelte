@@ -4,7 +4,7 @@
   import TrailerPlayer from '../components/TrailerPlayer.svelte'
   import ItchButton from '../components/ItchButton.svelte'
   // import WishlistButton from '../components/WishlistButton.svelte'
-  import { GAME_TITLE, STUDIO_NAME, TAGLINE } from '../lib/site'
+  import { GAME_TITLE, STUDIO_NAME } from '../lib/site'
 
   let logoFailed = $state(false)
 
@@ -41,7 +41,7 @@
         <img src="/images/logo.svg" alt={GAME_TITLE} onerror={() => (logoFailed = true)} />
       {/if}
     </h1>
-    <p class="tagline">{TAGLINE}</p>
+    <p class="tagline">Whimsical Exterminator</p>
     <div class="actions">
       <!-- <WishlistButton /> -->
       <ItchButton />
@@ -132,11 +132,10 @@
   }
   .title img { display: block; width: min(640px, 80vw); height: auto; }
   .tagline {
-    max-width: 30ch;
     margin: 0;
-    font-size: clamp(1.1rem, 2vw, 1.35rem);
-    font-weight: 500;
-    line-height: 1.45;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.25;
     text-shadow: 0 1px 18px oklch(from var(--night-deep) l c h / 0.9);
   }
   .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
