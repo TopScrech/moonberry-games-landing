@@ -94,8 +94,6 @@
   .intro-text { max-width: 72ch; color: var(--ink-soft); font-size: 1.075rem; }
   /* Team collage: ultrawide prints in a 2×3 grid */
   .collage { margin-top: clamp(32px, 5vw, 56px); }
-  /* Plain square frames here instead of the site's chipped print edges */
-  .collage :global(.asset) { clip-path: none; }
   .collage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2.4vw, 32px); }
   .owner-portrait { width: 100%; max-width: 400px; justify-self: center; }
   h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
