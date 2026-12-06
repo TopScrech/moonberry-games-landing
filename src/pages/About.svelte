@@ -3,6 +3,15 @@
   import PageHero from '../components/PageHero.svelte'
   import TapPortrait from '../components/TapPortrait.svelte'
   import { PRODUCT_OWNER, STUDIO_NAME, teams } from '../lib/site'
+
+  const collage = [
+    { file: 'everyone', alt: `The whole ${STUDIO_NAME} team together on the stairs` },
+    { file: 'laptop', alt: 'Five team members gathered around a laptop' },
+    { file: 'railing', alt: 'Six team members lined up along a railing' },
+    { file: 'atrium', alt: 'Three team members standing in the atrium' },
+    { file: 'stairs', alt: 'Eight team members posing at the bottom of the stairs' },
+    { file: 'meeting', alt: 'Team members discussing around a laptop at a table' },
+  ]
 </script>
 
 <PageHero title="About" image="/images/about/hero.jpg">
@@ -21,8 +30,12 @@
       a pleasant experience.
     </p>
   </div>
-  <figure class="company-photo">
-    <Asset src="/images/team/company.jpg" alt="The whole {STUDIO_NAME} team together" ratio="var(--company-photo-ratio)" />
+  <figure class="collage">
+    <div class="collage-grid">
+      {#each collage as photo (photo.file)}
+        <Asset src="/images/team/collage/{photo.file}.webp" alt={photo.alt} ratio="2 / 1" />
+      {/each}
+    </div>
   </figure>
 </section>
 
@@ -79,7 +92,11 @@
   .game-intro { padding-top: clamp(56px, 8vw, 120px); }
   .game-intro h2 { margin-bottom: 28px; }
   .intro-text { max-width: 72ch; color: var(--ink-soft); font-size: 1.075rem; }
-  .company-photo { --company-photo-ratio: 2 / 1; margin-top: clamp(32px, 5vw, 56px); }
+  /* Team collage: ultrawide prints in a 2×3 grid */
+  .collage { margin-top: clamp(32px, 5vw, 56px); }
+  /* Plain square frames here instead of the site's chipped print edges */
+  .collage :global(.asset) { clip-path: none; }
+  .collage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2.4vw, 32px); }
   .owner-portrait { width: 100%; max-width: 400px; justify-self: center; }
   h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
   .owner-text p { max-width: 58ch; color: var(--ink-soft); font-size: 1.075rem; }
@@ -126,6 +143,6 @@
   @media (max-width: 540px) {
     .department, .department:nth-child(even) { grid-template-columns: 1fr; gap: 24px; }
     .lead { width: 60%; max-width: 260px; }
-    .company-photo { --company-photo-ratio: 3 / 2; }
+    .collage-grid { grid-template-columns: 1fr; }
   }
 </style>
