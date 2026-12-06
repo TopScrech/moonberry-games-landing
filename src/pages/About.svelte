@@ -36,6 +36,10 @@
         <Asset src="/images/team/collage/{photo.file}.webp" alt={photo.alt} ratio="2 / 1" />
       {/each}
     </div>
+    <figcaption>
+      <span class="caption">The talents behind our work</span>
+      <span class="subtitle">{STUDIO_NAME}</span>
+    </figcaption>
   </figure>
 </section>
 
@@ -95,6 +99,9 @@
   /* Team collage: ultrawide prints in a 2×3 grid */
   .collage { margin-top: clamp(32px, 5vw, 56px); }
   .collage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2.4vw, 32px); }
+  .collage figcaption { margin-top: clamp(16px, 2.4vw, 28px); }
+  .collage .caption { display: block; font-size: 1.05rem; color: var(--ink); }
+  .collage .subtitle { display: block; font-size: 0.95rem; color: var(--wisp); }
   .owner-portrait { width: 100%; max-width: 400px; justify-self: center; }
   h2 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
   .owner-text p { max-width: 58ch; color: var(--ink-soft); font-size: 1.075rem; }
