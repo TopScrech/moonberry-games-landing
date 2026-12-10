@@ -234,6 +234,11 @@
     .feature { grid-template-columns: 1fr; }
     .feature :global(.asset) { width: min(100%, 320px); justify-self: center; }
   }
+  /* Narrow or short screens: the hero fills the viewport, so the upward nudge would push the raven under the header */
+  @media (max-width: 640px), (max-height: 760px) {
+    .hero { padding-top: calc(var(--header-h) + 24px); }
+    .hero-inner { margin-top: 0; }
+  }
   @media (max-width: 640px) {
     /* .gallery-grid { grid-template-columns: 1fr; }
     .gallery-grid :global(.shot) { grid-column: auto !important; aspect-ratio: 16 / 9 !important; height: auto !important; } */
