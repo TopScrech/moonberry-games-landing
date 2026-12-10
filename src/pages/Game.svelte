@@ -34,6 +34,7 @@
 <section class="hero">
   <Asset cover src="/images/key-art.jpg" alt="" />
   <div class="hero-inner">
+    <img class="emblem" src="/images/game/raven-logo.webp" alt="" width="294" height="303" />
     <h1 class="title">
       {#if logoFailed}
         {GAME_TITLE}
@@ -129,6 +130,13 @@
     font-weight: 800;
     letter-spacing: 0.01em;
     text-shadow: 0 4px 40px oklch(from var(--night-deep) l c h / 0.7);
+  }
+  .emblem {
+    display: block;
+    width: clamp(170px, 32vw, 290px);
+    height: auto;
+    margin-bottom: -8px;
+    filter: drop-shadow(0 8px 32px oklch(from var(--night-deep) l c h / 0.8));
   }
   .title img { display: block; width: min(640px, 80vw); height: auto; }
   .tagline {
