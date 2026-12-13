@@ -1,5 +1,6 @@
 <script lang="ts">
   import Asset from '../components/Asset.svelte'
+  import bestiaryArt from '../assets/bestiary-cutout.png'
   // import MerchSection from '../components/MerchSection.svelte'
   import TrailerPlayer from '../components/TrailerPlayer.svelte'
   import ItchButton from '../components/ItchButton.svelte'
@@ -15,12 +16,21 @@
       art: '/images/tools/air-tool.webp',
       chip: 'a' as const,
     },
+    /*
     {
       title: 'The monster eye',
       text: 'Click to see what used to be there. A cane’s silhouette against the wall, the same cane later in an NPC’s hand. If a shape has no match, something has gone missing. The view is warped and narrow while you look.',
       art: '/images/tools/monster-eye.webp',
       chip: 'a' as const,
       tint: true,
+    },
+    */
+    {
+      title: 'Need a hint?',
+      text: 'Pick a bookmark and let the clawed hand reach into the book’s mouth. It pulls out a page on the creature you’re hunting or the tool in your hand',
+      art: bestiaryArt,
+      chip: 'a' as const,
+      contain: true,
     },
     {
       title: 'A lamp with a fairy in it',
@@ -76,7 +86,7 @@
   <h2 id="features-title" class="section-title">Tools that shouldn’t work</h2>
   {#each features as f (f.title)}
     <article class="feature">
-      <Asset class={f.tint ? 'tint' : ''} src={f.art} alt={f.title} ratio="1 / 1" chip={f.chip} />
+      <Asset class={['tint' in f && f.tint && 'tint', 'contain' in f && f.contain && 'contain'].filter(Boolean).join(' ')} src={f.art} alt={f.title} ratio="1 / 1" chip={f.chip} />
       <div class="feature-text">
         <h3>{f.title}</h3>
         <p>{f.text}</p>
@@ -193,6 +203,7 @@
   .feature :global(.asset) { rotate: -0.8deg; }
   .feature:nth-of-type(even) :global(.asset) { rotate: 0.7deg; }
   /* Transparent art sits on a dark purple panel instead of the default print color */
+  .feature :global(.asset.contain img) { object-fit: contain; padding: 7%; }
   .feature :global(.asset.tint) { background: radial-gradient(circle, oklch(0.3 0.11 300), oklch(0.18 0.07 295)); }
   .feature h3 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); }
   .feature p { max-width: 42ch; margin: 18px 0 0; color: var(--ink-soft); font-size: 1.075rem; }
