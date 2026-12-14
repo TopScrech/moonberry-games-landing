@@ -114,7 +114,7 @@
     display: grid;
     place-items: center;
     min-height: max(620px, 100svh);
-    padding: var(--header-h) var(--gutter) 18vh;
+    padding: var(--header-offset) var(--gutter) 18vh;
     text-align: center;
     isolation: isolate;
   }
@@ -265,7 +265,7 @@
   }
   /* Narrow or short screens: the hero fills the viewport, so the upward nudge would push the raven under the header */
   @media (max-width: 640px), (max-height: 760px) {
-    .hero { padding-top: calc(var(--header-h) + 24px); }
+    .hero { padding-top: calc(var(--header-offset) + 24px); }
     .hero-inner { margin-top: 0; }
   }
   @media (max-width: 640px) {

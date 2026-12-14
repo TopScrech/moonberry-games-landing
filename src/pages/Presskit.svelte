@@ -85,7 +85,7 @@
 </div>
 
 <style>
-  .kit-head { padding-top: calc(var(--header-h) + clamp(48px, 7vw, 96px)); }
+  .kit-head { padding-top: calc(var(--header-offset) + clamp(48px, 7vw, 96px)); }
   h1 { font-size: clamp(3.25rem, 9vw, 6rem); }
   .presskit { padding-block: clamp(32px, 5vw, 56px) clamp(96px, 12vw, 160px); }
 

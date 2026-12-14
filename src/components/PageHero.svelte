@@ -21,7 +21,7 @@
     display: flex;
     align-items: flex-end;
     min-height: clamp(420px, 62vh, 620px);
-    padding: calc(var(--header-h) + 48px) 0 clamp(48px, 7vw, 88px);
+    padding: calc(var(--header-offset) + 48px) 0 clamp(48px, 7vw, 88px);
     isolation: isolate;
   }
   .page-hero :global(.asset) { z-index: -1; }

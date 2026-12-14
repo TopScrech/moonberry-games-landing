@@ -40,6 +40,8 @@
   --gutter: clamp(16px, 5vw, 72px);
   --header-safe-top: env(safe-area-inset-top, 0px);
   --header-h: calc(76px + var(--header-safe-top));
+  /* Page offsets use a load-time snapshot of the inset, see main.ts */
+  --header-offset: calc(76px + var(--safe-top-static, var(--header-safe-top)));
   --radius: 0;
   --z-sticky: 10;
   --z-grain: 5;
@@ -57,7 +59,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: calc(var(--header-h) + 16px); }
+html { scroll-padding-top: calc(var(--header-offset) + 16px); }
 body { margin: 0; min-width: 320px; }
 /* Lake-at-night glows: grape and indigo overhead, teal water below, pinned to the viewport */
 body::before {

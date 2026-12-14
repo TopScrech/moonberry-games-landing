@@ -56,7 +56,7 @@
 </article>
 
 <style>
-  .post { padding: calc(var(--header-h) + clamp(32px, 6vw, 72px)) 0 clamp(96px, 12vw, 160px); }
+  .post { padding: calc(var(--header-offset) + clamp(32px, 6vw, 72px)) 0 clamp(96px, 12vw, 160px); }
   .narrow { max-width: calc(46rem + 2 * var(--gutter)); }
   .back { display: inline-flex; gap: 8px; color: var(--ink-soft); font-weight: 600; font-size: 0.95rem; }
   .back:hover { color: var(--wisp); }

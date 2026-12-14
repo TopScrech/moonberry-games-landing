@@ -78,7 +78,7 @@
     display: flex;
     align-items: flex-start;
     min-height: max(620px, 100svh);
-    padding: calc(var(--header-h) + clamp(48px, 12vh, 140px)) 0 0;
+    padding: calc(var(--header-offset) + clamp(48px, 12vh, 140px)) 0 0;
     overflow: hidden;
     isolation: isolate;
   }
