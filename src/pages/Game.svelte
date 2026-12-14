@@ -4,6 +4,7 @@
   // import MerchSection from '../components/MerchSection.svelte'
   import TrailerPlayer from '../components/TrailerPlayer.svelte'
   import ItchButton from '../components/ItchButton.svelte'
+  import IntroVideo from '../components/IntroVideo.svelte'
   // import WishlistButton from '../components/WishlistButton.svelte'
   import { GAME_TITLE, STUDIO_NAME } from '../lib/site'
 
@@ -42,7 +43,7 @@
 </script>
 
 <section class="hero">
-  <Asset cover src="/images/key-art.jpg" alt="" />
+  <div class="hero-video"><IntroVideo /></div>
   <div class="hero-inner">
     <img class="emblem" src="/images/game/raven-logo.webp" alt="" width="294" height="303" />
     <h1 class="title">
@@ -106,6 +107,7 @@
 
 <!-- <MerchSection /> -->
 
+
 <style>
   .hero {
     position: relative;
@@ -116,7 +118,6 @@
     text-align: center;
     isolation: isolate;
   }
-  .hero :global(.asset) { z-index: -2; }
   .hero::after {
     content: '';
     position: absolute;
@@ -141,12 +142,16 @@
     letter-spacing: 0.01em;
     text-shadow: 0 4px 40px oklch(from var(--night-deep) l c h / 0.7);
   }
+  /* Soft pale halo so the dark raven lifts off the darkened fog */
   .emblem {
     display: block;
-    width: clamp(170px, 32vw, 290px);
+    width: clamp(200px, 38vw, 350px);
     height: auto;
     margin-bottom: -8px;
-    filter: drop-shadow(0 8px 32px oklch(from var(--night-deep) l c h / 0.8));
+    filter:
+      drop-shadow(0 0 6px oklch(0.96 0.03 300 / 0.55))
+      drop-shadow(0 0 22px oklch(0.92 0.05 300 / 0.5))
+      drop-shadow(0 8px 32px oklch(from var(--night-deep) l c h / 0.8));
   }
   .title img { display: block; width: min(640px, 80vw); height: auto; }
   .tagline {
@@ -222,6 +227,19 @@
   .gallery-grid :global(.shot-2) { rotate: 1deg; }
   .gallery-grid :global(.shot-3) { rotate: -1.1deg; }
   .gallery-grid :global(.shot-4) { rotate: 0.5deg; } */
+
+  .hero-video { position: absolute; inset: 0; z-index: -2; }
+  /* Darkens the fog behind the title so it stays readable */
+  .hero-video::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 55% 50% at 50% 48%, oklch(from var(--night-deep) l c h / 0.55), transparent),
+      linear-gradient(oklch(from var(--night) l c h / 0.45), transparent 35%);
+  }
+
+
 
   .credit {
     position: absolute;
