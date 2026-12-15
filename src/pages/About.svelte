@@ -52,7 +52,7 @@
     </p>
   </div>
   <figure class="owner-portrait">
-    <Asset src="/images/team/product-owner.webp" alt="Discord avatar of {PRODUCT_OWNER.name}, {PRODUCT_OWNER.role}" ratio="1 / 1" />
+    <Asset src={PRODUCT_OWNER.portrait} alt="Portrait of {PRODUCT_OWNER.name}, {PRODUCT_OWNER.role}" ratio="3 / 4" />
     <figcaption><span class="name">{PRODUCT_OWNER.name}</span> {PRODUCT_OWNER.role}</figcaption>
   </figure>
 </section>

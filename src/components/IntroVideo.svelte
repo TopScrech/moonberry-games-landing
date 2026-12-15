@@ -50,9 +50,9 @@
   onended={resume}
   onstalled={resume}
 >
-  <!-- H.264 first: Safari loops it more reliably than AV1 webm -->
-  <source src="/videos/intro-scene.mp4" type="video/mp4" />
-  <source src="/videos/intro-scene.webm" type='video/webm; codecs="av01.0.08M.08"' />
+  <!-- Both in MP4: Safari loops MP4 more reliably than webm. AV1 first for browsers that decode it, H.264 otherwise -->
+  <source src="/videos/intro-scene-av1.mp4" type='video/mp4; codecs="av01.0.12M.10"' />
+  <source src="/videos/intro-scene.mp4" type='video/mp4; codecs="avc1.640033"' />
 </video>
 
 <style>

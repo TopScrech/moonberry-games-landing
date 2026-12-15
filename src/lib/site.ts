@@ -26,13 +26,13 @@ export const TRAILER_URL = ''
 export const TRAILER_VIDEO = '/videos/teaser-01.mp4?v=4'
 
 // Product owner shown above the teams on the About page
-export const PRODUCT_OWNER = { name: 'Alex', role: 'Product Owner' }
+export const PRODUCT_OWNER = { name: 'Alex', role: 'Product Owner', portrait: productOwnerPortrait }
 
 // Imported portraits get content-hashed URLs; Discord avatars live in /images/team/<slug>/
 export const teams = [
   {
     slug: 'tech', name: 'Tech',
-    lead: { name: 'Pavlos', role: 'Lead Developer' },
+    lead: { name: 'Pavlos', role: 'Lead Developer', portrait: pavlosPortrait },
     paragraphs: [
       'Every idea sounds great on paper, but Tech makes it work. They are responsible for the back end of our game. All the mechanics, fights and other fun system in the game is designed and made by the Tech department.',
     ],
@@ -69,5 +69,7 @@ export const teams = [
 import alexPortrait from '../assets/team/alex.webp'
 import lizetPortrait from '../assets/team/lizet.webp'
 import padoukPortrait from '../assets/team/padouk.webp'
+import productOwnerPortrait from '../assets/team/product-owner.webp'
+import pavlosPortrait from '../assets/team/pavlos.webp'
 import ronniePortrait from '../assets/team/ronnie.webp'
 
