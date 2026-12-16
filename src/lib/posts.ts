@@ -5,6 +5,9 @@ export type Figure = {
   caption?: string
 }
 
+// Drops the self-hosted trailer player into a post
+export type Trailer = { trailer: true }
+
 export type Post = {
   slug: string
   number: number
@@ -16,11 +19,58 @@ export type Post = {
   cover: string
   // Strings are paragraphs: '## ' starts a subheading, '- ' lines make a list, [text](url) is a link
   // Figures render one or more images side by side
-  body: (string | Figure)[]
+  body: (string | Figure | Trailer)[]
 }
 
 // Newest first
 export const posts: Post[] = [
+  {
+    slug: 'release',
+    number: 5,
+    title: 'Release!',
+    date: '2026-12-16',
+    excerpt: 'A donation goal hit, an official Steam page created, a trailer produced, more game updates developed and even more bonuses to be explored!',
+    cover: '/images/blog/devblog-5/title-menu.webp',
+    body: [
+      'The time has come to finally make a big announcement again.',
+      'We proudly present to you our first big game release:',
+      `Ravenshall: Whimsical Exterminator has been finished and will be available on its official Steam and [Itch](${LINKS.itch}) pages!`,
+      'So for the last time we get to take you with us and show you what happened over the last two weeks at Moonberry Games.',
+      '## Thank you for your Support!',
+      'Previously we asked for your help.',
+      'Many of you heard our call and sprang to action. Together you raised €120 of our €100 goal across 12 donations.',
+      'Thanks to you donating we were finally able to set up Ravenshall’s own Steam page.',
+      'There it will be accessible for all of you to explore our mystical world.',
+      'Ravenshall’s Itch page has received a beauty-update as well!',
+      '## Watch our Trailer!',
+      'To leave an impeccable first impression with the release of Ravenshall:',
+      { trailer: true },
+      `You can find the official Release Trailer to enjoy on our [YouTube](${LINKS.youtube}) and on our Steam page too.`,
+      '## Title Menu Updates',
+      'It wouldn’t be a real Moonberry Games DevBlog without mentioning what has happened on the development side of our game!',
+      'Since feature lock was hit in the last update our focus shifted to improving the current game.',
+      'This also includes a brand new Title Menu!',
+      'Our artists really captured the essence of Ravenshall’s whimsical but mystical nature with the new art.',
+      {
+        images: [{ src: '/images/blog/devblog-5/title-menu.webp', alt: 'The Ravenshall title menu: a misty violet forest with a glowing lantern and wooden sign buttons reading Start, Settings and Quit Game', ratio: '1600 / 899' }],
+      },
+      '## Filling the Village with Life',
+      'Rumors occurred that new residents to Ravenshall’s village cabins have arrived.',
+      'Or have these creatures always been part of the local flora?',
+      'It’s up to you to discover!',
+      '## Added bonuses!',
+      'Do you want to have a sticker of your favourite character or item?',
+      'Make sure to let us know so we can bring one to you!',
+      'We got our first merch draft ready and will start production in the near future.',
+      '## Enjoy your time in Ravenshall',
+      'Since Ravenshall’s development has finished, this is also the last DevBlog for now.',
+      'Thank you especially, the reader, for looking into our update articles and keeping up to date with our progress.',
+      'Your support has been immaculate!',
+      'Have fun playing Ravenshall and remember to look up our official Trailer!',
+      `- [Instagram](${LINKS.instagram})\n- [TikTok](${LINKS.tiktok})\n- [YouTube](${LINKS.youtube})`,
+      '– Your Moonberry Games Team',
+    ],
+  },
   {
     slug: 'feature-lock',
     number: 4,

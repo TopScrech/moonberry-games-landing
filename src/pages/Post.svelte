@@ -1,5 +1,6 @@
 <script lang="ts">
   import Asset from '../components/Asset.svelte'
+  import TrailerPlayer from '../components/TrailerPlayer.svelte'
   import { formatDate, inline, posts } from '../lib/posts'
 
   let { slug }: { slug: string } = $props()
@@ -33,7 +34,9 @@
 
   <div class="container narrow prose">
     {#each post.body as block, i (i)}
-      {#if typeof block !== 'string'}
+      {#if typeof block !== 'string' && 'trailer' in block}
+        <div class="trailer"><TrailerPlayer /></div>
+      {:else if typeof block !== 'string'}
         <figure class:pair={block.images.length > 1}>
           <div class="images">
             {#each block.images as image (image.src)}
@@ -69,7 +72,7 @@
   .prose p { margin: 0 0 1.4em; color: oklch(0.88 0.025 295); }
   .prose ul { margin: 0 0 1.4em; padding-left: 1.4em; color: oklch(0.88 0.025 295); }
   .prose a { color: var(--wisp); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-  figure { margin: 2.2em 0; }
+  figure, .trailer { margin: 2.2em 0; }
   .images { display: flex; justify-content: center; align-items: center; gap: 16px; }
   figure:not(.pair) .cell { width: min(100%, 30rem); }
   .pair .cell { flex-basis: 0; min-width: 0; }
