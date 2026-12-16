@@ -19,11 +19,13 @@ export const LINKS = {
 // Listed under the Games dropdown in the header
 export const games = [{ title: GAME_TITLE, href: '/games/ravenshall' }]
 
-// YouTube/Vimeo embed URL. Takes priority over TRAILER_VIDEO when set
-export const TRAILER_URL = 'https://www.youtube.com/embed/86CS5xeYZdw'
-
-// Self-hosted video in public/, played when the seal is pressed. With both empty the poster reads "Trailer coming soon"
-export const TRAILER_VIDEO = ''
+// Self-hosted trailer in public/, played when the seal is pressed. AV1 first for browsers that decode it, H.264
+// otherwise. With no sources the poster reads "Trailer coming soon"
+export const TRAILER_POSTER = '/images/game/trailer-poster.webp'
+export const TRAILER_SOURCES = [
+  { src: '/videos/trailer-av1.mp4', type: 'video/mp4; codecs="av01.0.08M.10, mp4a.40.2"' },
+  { src: '/videos/trailer.mp4', type: 'video/mp4; codecs="avc1.640028, mp4a.40.2"' },
+]
 
 // Product owner shown above the teams on the About page
 export const PRODUCT_OWNER = { name: 'Alex', role: 'Product Owner', portrait: productOwnerPortrait }

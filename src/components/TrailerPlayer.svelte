@@ -1,22 +1,25 @@
 <script lang="ts">
-  // The trailer frame: a poster with a wax-seal play button, swapped for the TRAILER_URL embed or the self-hosted
-  // TRAILER_VIDEO only when pressed. With neither in site.ts the seal is disabled and reads "Trailer coming soon"
+  // The trailer frame: a poster with a wax-seal play button, swapped for the self-hosted trailer only when pressed, so
+  // the video costs nothing until someone asks for it. With no TRAILER_SOURCES the seal is disabled and reads
+  // "Trailer coming soon"
   import Asset from './Asset.svelte'
-  import { GAME_TITLE, TRAILER_URL, TRAILER_VIDEO } from '../lib/site'
+  import { GAME_TITLE, TRAILER_POSTER, TRAILER_SOURCES } from '../lib/site'
 
   let playing = $state(false)
-  const ready = Boolean(TRAILER_URL || TRAILER_VIDEO)
+  const ready = TRAILER_SOURCES.length > 0
 </script>
 
 <div class="frame">
   <div class="player" class:native={playing}>
-    {#if playing && TRAILER_URL}
-      <iframe src="{TRAILER_URL}?autoplay=1" title="{GAME_TITLE} trailer" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-    {:else if playing && TRAILER_VIDEO}
+    {#if playing}
       <!-- svelte-ignore a11y_media_has_caption -->
-      <video src={TRAILER_VIDEO} aria-label="{GAME_TITLE} trailer" controls autoplay playsinline></video>
+      <video aria-label="{GAME_TITLE} trailer" poster={TRAILER_POSTER} controls autoplay playsinline>
+        {#each TRAILER_SOURCES as source (source.src)}
+          <source src={source.src} type={source.type} />
+        {/each}
+      </video>
     {:else}
-      <Asset src="/images/trailer-poster.jpg" alt="" ratio="16 / 9" />
+      <Asset src={TRAILER_POSTER} alt="" ratio="16 / 9" />
       <button class="play" disabled={!ready} onclick={() => (playing = true)}>
         <span class="play-icon" aria-hidden="true"></span>
         {ready ? 'Play the trailer' : 'Trailer coming soon'}
@@ -29,11 +32,9 @@
   /* The shadow sits on the wrapper so the chipped clip on the player doesn't cut it off */
   .frame { filter: drop-shadow(0 30px 40px oklch(0.08 0.03 280 / 0.8)); }
   .player { position: relative; overflow: hidden; clip-path: var(--chip-b); }
-  /* The chipped edge would bite into the player controls along the bottom. A filter over the YouTube iframe makes it
-     flicker and stutter, so while playing the shadow moves to a plain box-shadow, which is safe once the clip is gone */
-  .frame:has(.native) { filter: none; }
-  .player.native { clip-path: none; box-shadow: 0 30px 40px oklch(0.08 0.03 280 / 0.8); }
-  .player iframe, .player video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--night-deep); }
+  /* The chipped edge would bite into the native controls along the bottom */
+  .player.native { clip-path: none; }
+  .player video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--night-deep); }
   .play {
     position: absolute;
     inset: 0;
