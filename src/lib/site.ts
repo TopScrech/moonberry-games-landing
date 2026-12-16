@@ -20,10 +20,10 @@ export const LINKS = {
 export const games = [{ title: GAME_TITLE, href: '/games/ravenshall' }]
 
 // YouTube/Vimeo embed URL. Takes priority over TRAILER_VIDEO when set
-export const TRAILER_URL = ''
+export const TRAILER_URL = 'https://www.youtube.com/embed/86CS5xeYZdw'
 
 // Self-hosted video in public/, played when the seal is pressed. With both empty the poster reads "Trailer coming soon"
-export const TRAILER_VIDEO = '/videos/teaser-01.mp4?v=4'
+export const TRAILER_VIDEO = ''
 
 // Product owner shown above the teams on the About page
 export const PRODUCT_OWNER = { name: 'Alex', role: 'Product Owner', portrait: productOwnerPortrait }

@@ -57,7 +57,7 @@
     <div class="actions">
       <!-- <WishlistButton /> -->
       <ItchButton />
-      <a class="btn btn-ghost" href="#trailer">Watch the teaser</a>
+      <a class="btn btn-ghost" href="#trailer">Watch the trailer</a>
     </div>
   </div>
   <p class="credit">A game by <a href="/">{STUDIO_NAME}</a></p>

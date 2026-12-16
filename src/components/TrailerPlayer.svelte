@@ -9,7 +9,7 @@
 </script>
 
 <div class="frame">
-  <div class="player" class:native={playing && !TRAILER_URL}>
+  <div class="player" class:native={playing}>
     {#if playing && TRAILER_URL}
       <iframe src="{TRAILER_URL}?autoplay=1" title="{GAME_TITLE} trailer" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
     {:else if playing && TRAILER_VIDEO}
@@ -19,7 +19,7 @@
       <Asset src="/images/trailer-poster.jpg" alt="" ratio="16 / 9" />
       <button class="play" disabled={!ready} onclick={() => (playing = true)}>
         <span class="play-icon" aria-hidden="true"></span>
-        {ready ? 'Play the teaser' : 'Trailer coming soon'}
+        {ready ? 'Play the trailer' : 'Trailer coming soon'}
       </button>
     {/if}
   </div>
@@ -29,7 +29,7 @@
   /* The shadow sits on the wrapper so the chipped clip on the player doesn't cut it off */
   .frame { filter: drop-shadow(0 30px 40px oklch(0.08 0.03 280 / 0.8)); }
   .player { position: relative; overflow: hidden; clip-path: var(--chip-b); }
-  /* The chipped edge would bite into the native controls along the bottom */
+  /* The chipped edge would bite into the player controls along the bottom */
   .player.native { clip-path: none; }
   .player iframe, .player video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--night-deep); }
   .play {
