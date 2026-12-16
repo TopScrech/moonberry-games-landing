@@ -29,8 +29,10 @@
   /* The shadow sits on the wrapper so the chipped clip on the player doesn't cut it off */
   .frame { filter: drop-shadow(0 30px 40px oklch(0.08 0.03 280 / 0.8)); }
   .player { position: relative; overflow: hidden; clip-path: var(--chip-b); }
-  /* The chipped edge would bite into the player controls along the bottom */
-  .player.native { clip-path: none; }
+  /* The chipped edge would bite into the player controls along the bottom. A filter over the YouTube iframe makes it
+     flicker and stutter, so while playing the shadow moves to a plain box-shadow, which is safe once the clip is gone */
+  .frame:has(.native) { filter: none; }
+  .player.native { clip-path: none; box-shadow: 0 30px 40px oklch(0.08 0.03 280 / 0.8); }
   .player iframe, .player video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--night-deep); }
   .play {
     position: absolute;
